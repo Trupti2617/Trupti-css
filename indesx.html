@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joy Adoption Center - Find Your Perfect Pet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+ 
+    <style>
+        /* ── RESET & ROOT ── */
+        :root {
+            --sage: #5a7a5a;
+            --sage-light: #8aaa8a;
+            --sage-dark: #2d4a2d;
+            --cream: #faf8f3;
+            --warm-white: #f5f2eb;
+            --amber: #d4830a;
+            --amber-light: #f0a830;
+            --terracotta: #c4614a;
+            --charcoal: #1e2420;
+            --muted: #7a8a7a;
+            --card-bg: rgba(255,255,255,0.92);
+        }
+ 
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+ 
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--cream);
+            color: var(--charcoal);
+            overflow-x: hidden;
+        }
+ 
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+ 
+        /* ── UTILITY ── */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+ 
+        .text-center { text-align: center; }
+        .mb-4 { margin-bottom: 1.5rem; }
+        .mb-5 { margin-bottom: 3rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 1rem; }
+        .me-2 { margin-right: 0.5rem; }
+ 
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: -0.75rem;
+        }
+        .row > [class*="col-"] {
+            padding: 0.75rem;
+        }
+        .col-12 { width: 100%; }
+        .col-6 { width: 50%; }
+ 
+        @media (min-width: 576px) {
+            .col-sm-6 { width: 50%; }
+        }
+        @media (min-width: 768px) {
+            .col-md-3 { width: 25%; }
+            .col-md-4 { width: 33.33%; }
+            .col-md-6 { width: 50%; }
+        }
+        @media (min-width: 992px) {
+            .col-lg-2 { width: 16.66%; }
+            .col-lg-3 { width: 25%; }
+            .col-lg-4 { width: 33.33%; }
+            .col-lg-6 { width: 50%; }
+            .col-lg-8 { width: 66.66%; }
+        }
+        @media (min-width: 1200px) {
+            .col-xl-3 { width: 25%; }
+            .col-xl-7 { width: 58.33%; }
+        }
+ 
+        .d-flex { display: flex; }
+        .align-items-center { align-items: center; }
+        .align-items-end { align-items: flex-end; }
+        .justify-content-center { justify-content: center; }
+        .gap-2 { gap: 0.5rem; }
+        .ms-auto { margin-left: auto; }
+ 
+        /* ── ANIMATIONS ── */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+ 
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+ 
+        .fade-up { animation: fadeUp 0.6s ease both; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.25s; }
+        .delay-3 { animation-delay: 0.4s; }
+ 
+        /* ── NAVBAR ── */
+        .navbar {
+            background: var(--sage-dark);
+            padding: 1.1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+ 
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+ 
+        .navbar-brand {
+            font-family: 'Fraunces', serif;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--cream);
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+        }
+ 
+        .paw-icon {
+            width: 38px;
+            height: 38px;
+            background: var(--amber);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: white;
+            animation: float 3s ease-in-out infinite;
+        }
+ 
+        /* CSS-only mobile nav */
+        .nav-toggle { display: none; }
+        .nav-toggle-label {
+            display: none;
+            cursor: pointer;
+            color: var(--cream);
+            font-size: 1.4rem;
+            padding: 0.25rem;
+        }
+ 
+        .navbar-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            list-style: none;
+            padding: 0;
+        }
+ 
+        .navbar-nav a {
+            color: rgba(250,248,243,0.8);
+            font-weight: 500;
+            font-size: 0.92rem;
+            letter-spacing: 0.02em;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            display: block;
+        }
+ 
+        .navbar-nav a:hover {
+            color: var(--amber-light);
+            background: rgba(255,255,255,0.08);
+        }
+ 
+        @media (max-width: 991px) {
+            .nav-toggle-label { display: block; }
+            .navbar-nav {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 1rem;
+            }
+            .nav-toggle:checked ~ .navbar-inner .navbar-nav {
+                display: flex;
+            }
+        }
+ 
+        /* ── HERO ── */
+        .hero-section {
+            min-height: 92vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--sage-dark) 0%, #3d6b3d 40%, #5a8a5a 100%);
+        }
+ 
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: var(--cream);
+            clip-path: ellipse(55% 100% at 50% 100%);
+        }
+ 
+        .hero-bg-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(212,131,10,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 40%);
+        }
+ 
+        .hero-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            width: 100%;
+        }
+ 
+        .hero-content {
+            flex: 1;
+            min-width: 280px;
+            position: relative;
+            z-index: 2;
+            padding: 4rem 0 8rem;
+        }
+ 
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(212,131,10,0.2);
+            border: 1px solid rgba(212,131,10,0.4);
+            color: var(--amber-light);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+ 
+        .hero-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.8rem, 6vw, 5rem);
+            font-weight: 900;
+            color: var(--cream);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+ 
+        .hero-title em { font-style: italic; color: var(--amber-light); }
+ 
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: rgba(250,248,243,0.75);
+            max-width: 460px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+        }
+ 
+        .hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+ 
+        .btn-primary-custom {
+            background: var(--amber);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+ 
+        .btn-primary-custom:hover {
+            background: var(--amber-light);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212,131,10,0.4);
+        }
+ 
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--cream);
+            border: 2px solid rgba(250,248,243,0.4);
+            padding: 0.9rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+ 
+        .btn-outline-custom:hover {
+            border-color: var(--cream);
+            background: rgba(255,255,255,0.1);
+            color: var(--cream);
+        }
+ 
+        /* Hero images */
+        .hero-images {
+            flex: 0 0 500px;
+            position: relative;
+            z-index: 2;
+            height: 520px;
+        }
+ 
+        .hero-img-main {
+            position: absolute;
+            top: 20px;
+            right: 0;
+            width: 320px;
+            height: 380px;
+            border-radius: 24px;
+            object-fit: cover;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+            border: 4px solid rgba(255,255,255,0.15);
+        }
+ 
+        .hero-img-secondary {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 210px;
+            height: 240px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border: 4px solid rgba(255,255,255,0.15);
+        }
+ 
+        .hero-img-accent {
+            position: absolute;
+            top: 60px;
+            left: 100px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            border: 4px solid var(--amber);
+        }
+ 
+        .hero-img-badge {
+            position: absolute;
+            bottom: 50px;
+            right: 20px;
+            background: white;
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            z-index: 5;
+        }
+ 
+        .badge-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--sage-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+ 
+        .badge-text strong { display: block; font-size: 1.1rem; color: var(--charcoal); font-weight: 700; }
+        .badge-text span { font-size: 0.75rem; color: var(--muted); }
+ 
+        @media (max-width: 991px) {
+            .hero-images { display: none; }
+            .hero-content { text-align: center; }
+            .hero-subtitle { margin-left: auto; margin-right: auto; }
+            .hero-cta-group { justify-content: center; }
+        }
+ 
+        /* ── SECTION LABELS ── */
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--sage);
+            margin-bottom: 0.5rem;
+        }
+ 
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+            font-weight: 700;
+            color: var(--sage-dark);
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+ 
+        /* ── CSS-ONLY FILTER TABS ── */
+        .tab-radio { display: none; }
+ 
+        .filter-section { padding: 3rem 0 1rem; }
+ 
+        .filter-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 1rem;
+        }
+ 
+        .filter-header-left { flex: 1; min-width: 220px; }
+        .filter-header-left p { color: var(--muted); font-size: 0.92rem; }
+ 
+        .filter-pills {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+ 
+        .btn-filter {
+            padding: 0.6rem 1.4rem;
+            border-radius: 100px;
+            border: 2px solid #d4e6d4;
+            background: white;
+            color: var(--sage-dark);
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.25s ease;
+        }
+ 
+        .btn-filter:hover {
+            background: var(--sage-dark);
+            color: white;
+            border-color: var(--sage-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(45,74,45,0.25);
+        }
+ 
+        /* Active filter tab states */
+        #tab-all:checked   ~ .filter-section .lbl-all,
+        #tab-dog:checked   ~ .filter-section .lbl-dog,
+        #tab-cat:checked   ~ .filter-section .lbl-cat,
+        #tab-other:checked ~ .filter-section .lbl-other {
+            background: var(--sage-dark);
+            color: white;
+            border-color: var(--sage-dark);
+            box-shadow: 0 6px 16px rgba(45,74,45,0.25);
+        }
+ 
+        /* ── PET GRID ── */
+        .pets-section { padding: 2rem 0 5rem; }
+ 
+        /* All hidden by default */
+        .pet-dog, .pet-cat, .pet-other { display: none; }
+ 
+        /* Show based on checked tab */
+        #tab-all:checked   ~ .pets-section .pet-dog,
+        #tab-all:checked   ~ .pets-section .pet-cat,
+        #tab-all:checked   ~ .pets-section .pet-other { display: flex; }
+ 
+        #tab-dog:checked   ~ .pets-section .pet-dog   { display: flex; }
+        #tab-cat:checked   ~ .pets-section .pet-cat   { display: flex; }
+        #tab-other:checked ~ .pets-section .pet-other { display: flex; }
+ 
+        .pets-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+ 
+        .pet-col {
+            width: calc(25% - 1.2rem);
+            flex-direction: column;
+        }
+ 
+        @media (max-width: 1200px) { .pet-col { width: calc(33.33% - 1rem); } }
+        @media (max-width: 768px)  { .pet-col { width: calc(50% - 0.75rem); } }
+        @media (max-width: 480px)  { .pet-col { width: 100%; } }
+ 
+        .pet-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+ 
+        .pet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+        }
+ 
+        .pet-card-img-wrap {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+        }
+ 
+        .pet-card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+ 
+        .pet-card:hover .pet-card-img-wrap img { transform: scale(1.07); }
+ 
+        .pet-type-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--sage-dark);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 100px;
+        }
+ 
+        /* CSS-only favourite toggle */
+        .fav-check { display: none; }
+ 
+        .pet-fav-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-size: 1rem;
+            color: #ccc;
+            transition: all 0.2s;
+            user-select: none;
+        }
+ 
+        .pet-fav-btn:hover { transform: scale(1.15); }
+ 
+        .fav-check:checked + .pet-fav-btn {
+            color: var(--terracotta);
+            transform: scale(1.15);
+        }
+ 
+        .pet-card-body {
+            padding: 1.4rem 1.5rem 1.6rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+ 
+        .pet-name {
+            font-family: 'Fraunces', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 0.3rem;
+        }
+ 
+        .pet-breed { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+ 
+        .pet-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+ 
+        .pet-chip {
+            background: var(--warm-white);
+            color: var(--sage-dark);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 100px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+ 
+        .pet-chip i { font-size: 0.7rem; }
+ 
+        .pet-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.3rem; flex: 1; }
+ 
+        .btn-adopt {
+            width: 100%;
+            background: var(--sage-dark);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            margin-top: auto;
+        }
+ 
+        .btn-adopt:hover {
+            background: var(--amber);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212,131,10,0.35);
+        }
+ 
+        @media (max-width: 576px) {
+            .pet-card-img-wrap { height: 200px; }
+        }
+ 
+        /* ── STATS ── */
+        .stats-section {
+            background: var(--sage-dark);
+            border-radius: 28px;
+            margin: 2rem 0 5rem;
+            padding: 3.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+ 
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 280px;
+            height: 280px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+ 
+        .stats-inner { display: flex; flex-wrap: wrap; }
+ 
+        .stat-item { text-align: center; padding: 1rem; width: 25%; }
+        @media (max-width: 576px) { .stat-item { width: 50%; } }
+ 
+        .stat-number {
+            font-family: 'Fraunces', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--amber-light);
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+ 
+        .stat-label { font-size: 0.92rem; color: rgba(250,248,243,0.7); font-weight: 500; }
+ 
+        @media (max-width: 768px) {
+            .stats-section { padding: 2.5rem 1rem; }
+            .stat-number { font-size: 2.2rem; }
+        }
+ 
+        /* ── WHY US ── */
+        .why-section { padding: 3rem 0 5rem; }
+ 
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            height: 100%;
+            border: 1px solid rgba(90,122,90,0.1);
+            transition: all 0.3s ease;
+        }
+ 
+        .feature-card:hover {
+            border-color: var(--sage-light);
+            box-shadow: 0 8px 30px rgba(90,122,90,0.12);
+            transform: translateY(-4px);
+        }
+ 
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            background: var(--warm-white);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--sage-dark);
+            margin-bottom: 1.2rem;
+        }
+ 
+        .feature-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 0.6rem;
+        }
+ 
+        .feature-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+ 
+        /* ── TESTIMONIALS ── */
+        .testimonials-section {
+            background: var(--warm-white);
+            padding: 4rem 0;
+        }
+ 
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(90,122,90,0.1);
+            height: 100%;
+        }
+ 
+        .testimonial-stars { color: var(--amber); margin-bottom: 1rem; font-size: 0.9rem; }
+ 
+        .testimonial-text {
+            font-size: 0.92rem;
+            color: var(--charcoal);
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+        }
+ 
+        .testimonial-author { display: flex; align-items: center; gap: 0.8rem; }
+ 
+        .testimonial-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--sage-light);
+        }
+ 
+        .testimonial-author strong { display: block; font-size: 0.88rem; font-weight: 700; }
+        .testimonial-author span { font-size: 0.78rem; color: var(--muted); }
+ 
+        /* ── ADOPTION FORM ── */
+        .form-section {
+            padding: 4rem 0 5rem;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--warm-white) 100%);
+        }
+ 
+        .form-center {
+            display: flex;
+            justify-content: center;
+        }
+ 
+        .form-max {
+            width: 100%;
+            max-width: 720px;
+        }
+ 
+        .form-wrapper {
+            background: white;
+            border-radius: 28px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+        }
+ 
+        @media (max-width: 768px) { .form-wrapper { padding: 2rem 1.5rem; } }
+ 
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: -0.5rem;
+        }
+ 
+        .form-col-half {
+            width: 50%;
+            padding: 0.5rem;
+        }
+ 
+        .form-col-full {
+            width: 100%;
+            padding: 0.5rem;
+        }
+ 
+        @media (max-width: 576px) { .form-col-half { width: 100%; } }
+ 
+        .form-label {
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--charcoal);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+ 
+        .form-label i { color: var(--sage); font-size: 0.8rem; }
+ 
+        .form-control,
+        .form-select {
+            border: 2px solid #eef2ee;
+            border-radius: 12px;
+            padding: 0.7rem 1rem;
+            font-size: 0.92rem;
+            background: #fafcfa;
+            color: var(--charcoal);
+            transition: all 0.25s ease;
+            width: 100%;
+            font-family: 'DM Sans', sans-serif;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+ 
+        .form-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a8a7a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 12px;
+            padding-right: 2.5rem;
+        }
+ 
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--sage);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(90,122,90,0.12);
+        }
+ 
+        .form-control::placeholder { color: #c0ccc0; }
+ 
+        textarea.form-control { resize: vertical; }
+ 
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+ 
+        .form-check-input {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            accent-color: var(--sage-dark);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+ 
+        .form-check-label { font-size: 0.88rem; color: var(--muted); }
+        .form-check-label a { color: var(--sage); text-decoration: none; }
+        .form-check-label a:hover { color: var(--amber); }
+ 
+        .btn-submit {
+            background: var(--sage-dark);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 1rem;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+ 
+        .btn-submit:hover {
+            background: var(--amber);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212,131,10,0.35);
+            color: white;
+        }
+ 
+        /* ── CONTACT ── */
+        .contact-section { padding: 3rem 0 5rem; }
+ 
+        .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(90,122,90,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+ 
+        .contact-card:hover {
+            box-shadow: 0 8px 30px rgba(90,122,90,0.1);
+            transform: translateY(-3px);
+        }
+ 
+        .contact-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--warm-white);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--sage-dark);
+            margin: 0 auto 1rem;
+        }
+ 
+        .contact-card h5 {
+            font-family: 'Fraunces', serif;
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 0.4rem;
+            font-size: 1.1rem;
+        }
+ 
+        .contact-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+ 
+        /* ── FOOTER ── */
+        footer {
+            background: var(--charcoal);
+            color: rgba(250,248,243,0.6);
+            padding: 4rem 0 2rem;
+        }
+ 
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            margin: -0.75rem;
+        }
+ 
+        .footer-col { padding: 0.75rem; }
+        .footer-col-wide { width: 33.33%; }
+        .footer-col-med  { width: 16.66%; }
+        .footer-col-news { width: 33.33%; }
+ 
+        @media (max-width: 991px) {
+            .footer-col-wide,
+            .footer-col-news { width: 50%; }
+            .footer-col-med  { width: 25%; }
+        }
+ 
+        @media (max-width: 576px) {
+            .footer-col-wide,
+            .footer-col-med,
+            .footer-col-news { width: 100%; }
+        }
+ 
+        footer h5 {
+            font-family: 'Fraunces', serif;
+            color: var(--cream);
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+ 
+        footer a { color: rgba(250,248,243,0.6); text-decoration: none; transition: color 0.2s; }
+        footer a:hover { color: var(--amber-light); }
+        footer ul { list-style: none; padding: 0; }
+        footer ul li { margin-bottom: 0.5rem; font-size: 0.9rem; }
+        footer p { font-size: 0.9rem; line-height: 1.7; }
+ 
+        .footer-social {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+ 
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+ 
+        .footer-social a:hover { background: var(--amber); color: white; }
+ 
+        .newsletter-row {
+            display: flex;
+            gap: 0.5rem;
+        }
+ 
+        .newsletter-input {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: white;
+            font-size: 0.88rem;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            outline: none;
+            flex: 1;
+            font-family: 'DM Sans', sans-serif;
+            min-width: 0;
+        }
+ 
+        .newsletter-input::placeholder { color: rgba(255,255,255,0.4); }
+        .newsletter-input:focus { border-color: var(--amber-light); }
+ 
+        .newsletter-btn {
+            background: var(--amber);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            transition: background 0.2s;
+        }
+ 
+        .newsletter-btn:hover { background: var(--amber-light); }
+ 
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+ 
+<!-- ── CSS-ONLY STATE INPUTS ── -->
+ 
+<!-- Filter tabs -->
+<input type="radio" name="pet-tab" id="tab-all"   class="tab-radio" checked>
+<input type="radio" name="pet-tab" id="tab-dog"   class="tab-radio">
+<input type="radio" name="pet-tab" id="tab-cat"   class="tab-radio">
+<input type="radio" name="pet-tab" id="tab-other" class="tab-radio">
+ 
+<!-- Favourite toggles -->
+<input type="checkbox" id="fav-1" class="fav-check">
+<input type="checkbox" id="fav-2" class="fav-check">
+<input type="checkbox" id="fav-3" class="fav-check">
+<input type="checkbox" id="fav-4" class="fav-check">
+<input type="checkbox" id="fav-5" class="fav-check">
+<input type="checkbox" id="fav-6" class="fav-check">
+<input type="checkbox" id="fav-7" class="fav-check">
+<input type="checkbox" id="fav-8" class="fav-check">
+ 
+<!-- Mobile nav toggle -->
+<input type="checkbox" id="nav-toggle" class="nav-toggle">
+ 
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+    <div class="container">
+        <div class="navbar-inner">
+            <a class="navbar-brand" href="#home">
+                <span class="paw-icon"><i class="fas fa-paw"></i></span>
+                Joy Adoption
+            </a>
+            <label for="nav-toggle" class="nav-toggle-label"><i class="fas fa-bars"></i></label>
+            <ul class="navbar-nav">
+                <li><a href="#pets">Browse Pets</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#testimonials">Stories</a></li>
+                <li><a href="#adoption-form">Apply Now</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+ 
+<!-- ── HERO ── -->
+<section class="hero-section" id="home">
+    <div class="hero-bg-pattern"></div>
+    <div class="container" style="position:relative;z-index:2;width:100%;">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="hero-tag fade-up">
+                    <i class="fas fa-circle" style="font-size:0.5rem;"></i>
+                    500+ Pets Successfully Rehomed
+                </div>
+                <h1 class="hero-title fade-up delay-1">
+                    Find Your<br><em>Perfect</em><br>Companion
+                </h1>
+                <p class="hero-subtitle fade-up delay-2">
+                    Every pet deserves a loving home. We match animals with families who will cherish them for life — since 2015.
+                </p>
+                <div class="hero-cta-group fade-up delay-3">
+                    <a href="#pets" class="btn-primary-custom">
+                        <i class="fas fa-search"></i> Browse Pets
+                    </a>
+                    <a href="#adoption-form" class="btn-outline-custom">
+                        <i class="fas fa-clipboard-list"></i> Apply to Adopt
+                    </a>
+                </div>
+            </div>
+ 
+            <div class="hero-images">
+                <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80" alt="Happy dog" class="hero-img-main">
+                <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=400&q=80" alt="Cat" class="hero-img-secondary">
+                <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=300&q=80" alt="Beagle" class="hero-img-accent">
+                <div class="hero-img-badge">
+                    <div class="badge-icon"><i class="fas fa-home"></i></div>
+                    <div class="badge-text">
+                        <strong>98%</strong>
+                        <span>Happy Families</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- ── FILTER SECTION (sibling to pets-section for CSS selectors) ── -->
+<section class="filter-section" id="pets">
+    <div class="container">
+        <div class="filter-header">
+            <div class="filter-header-left">
+                <p class="section-label">Available Now</p>
+                <h2 class="section-title">Meet Our Pets</h2>
+                <p>All our animals are vaccinated, neutered, and ready for their forever home.</p>
+            </div>
+            <div>
+                <div class="filter-pills">
+                    <label for="tab-all"   class="btn-filter lbl-all">  <i class="fas fa-th"></i>  All</label>
+                    <label for="tab-dog"   class="btn-filter lbl-dog">  <i class="fas fa-dog"></i> Dogs</label>
+                    <label for="tab-cat"   class="btn-filter lbl-cat">  <i class="fas fa-cat"></i> Cats</label>
+                    <label for="tab-other" class="btn-filter lbl-other"><i class="fas fa-leaf"></i> Small Pets</label>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- ── PETS SECTION (CSS sibling to tab radios) ── -->
+<section class="pets-section">
+    <div class="container">
+        <div class="pets-grid">
+ 
+            <!-- Max – Dog -->
+            <div class="pet-col pet-dog">
+                <div class="pet-card">
+                    <div class="pet-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=500&q=80" alt="Max" loading="lazy">
+                        <span class="pet-type-badge">Dog</span>
+                        <label for="fav-1" class="pet-fav-btn"><i class="fas fa-heart"></i></label>
+                    </div>
+                    <div class="pet-card-body">
+                        <h4 class="pet-name">Max</h4>
+                        <p class="pet-breed">Labrador Retriever</p>
+                        <div class="pet-chips">
+                            <span class="pet-chip"><i class="fas fa-birthday-cake"></i>2 yrs</span>
+                            <span class="pet-chip"><i class="fas fa-palette"></i>Golden</span>
+                        </div>
+                        <p class="pet-desc">Friendly, energetic, and great with kids.</p>
+                        <a href="#adoption-form" class="btn-adopt"><i class="fas fa-heart"></i> Adopt Max</a>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Bella – Cat -->
+            <div class="pet-col pet-cat">
+                <div class="pet-card">
+                    <div class="pet-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=500&q=80" alt="Bella" loading="lazy">
+                        <span class="pet-type-badge">Cat</span>
+                        <label for="fav-2" class="pet-fav-btn"><i class="fas fa-heart"></i></label>
+                    </div>
+                    <div class="pet-card-body">
+                        <h4 class="pet-name">Bella</h4>
+                        <p class="pet-breed">Persian Cat</p>
+                        <div class="pet-chips">
+                            <span class="pet-chip"><i class="fas fa-birthday-cake"></i>1 yr</span>
+                            <span class="pet-chip"><i class="fas fa-palette"></i>White</span>
+                        </div>
+                        <p class="pet-desc">Gentle, calm, and loves cuddles.</p>
+                        <a href="#adoption-form" class="btn-adopt"><i class="fas fa-heart"></i> Adopt Bella</a>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Charlie – Dog -->
+            <div class="pet-col pet-dog">
+                <div class="pet-card">
+                    <div class="pet-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1507146426996-ef05306b995a?w=500&q=80" alt="Charlie" loading="lazy">
+                        <span class="pet-type-badge">Dog</span>
+                        <label for="fav-3" class="pet-fav-btn"><i class="fas fa-heart"></i></label>
+                    </div>
+                    <div class="pet-card-body">
+                        <h4 class="pet-name">Charlie</h4>
+                        <p class="pet-breed">Pug</p>
+                        <div class="pet-chips">
+                            <span class="pet-chip"><i class="fas fa-birthday-cake"></i>1 yr</span>
+                            <span class="pet-chip"><i class="fas fa-palette"></i>Brown</span>
+                        </div>
+                        <p class="pet-desc">Playful, loving, and apartment-friendly.</p>
+                        <a href="#adoption-form" class="btn-adopt"><i class="fas fa-heart"></i> Adopt Charlie</a>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Luna – Other -->
+            <div class="pet-col pet-other">
+                <div class="pet-card">
+                    <div class="pet-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=500&q=80" alt="Luna" loading="lazy">
+                        <span class="pet-type-badge">Small Pet</span>
+                        <label for="fav-4" class="pet-fav-btn"><i class="fas fa-heart"></i></label>
+                    </div>
+                    <div class="pet-card-body">
+                        <h4 class="pet-name">Luna</h4>
+                        <p class="pet-breed">Dutch Rabbit</p>
+                        <div class="pet-chips">
+                            <span class="pet-chip"><i class="fas fa-birthday-cake"></i>6 mos</span>
+                            <span class="pet-chip"><i class="fas fa-palette"></i>Brown &amp; White</span>
+                        </div>
+                        <p class="pet-desc">Curious, active, and very sociable.</p>
+                        <a href="#adoption-form" class="btn-adopt"><i class="fas fa-heart"></i> Adopt Luna</a>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Cooper – Dog -->
+            <div class="pet-col pet-dog">
+                <div class="pet-card">
+                    <div class="pet-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=500&q=80" alt="Cooper" loading="lazy">
+                        <span class="pet-type-badge">Dog</span>
+                        <label for="fav-5" class="pet-fav-btn"><i class="fas fa-heart"></i></label>
+                    </div>
+                    <div class="pet-card-body">
+                        <h4 class="pet-name">Cooper</h4>
+                        <p class="pet-breed">Beagle</p>
+                        <div class="pet-chips">
+                            <span class="pet-chip"><i class="fas fa-birthday-cake"></i>4 yrs</span>
+                            <span class="pet-chip"><i class="fas fa-palette"></i>Tricolor</span>
+                        </div>
+                        <p class="pet-desc">Loyal, adventurous, nose always working!</p>
+                        <a href="#adoption-form" class="btn-adopt"><i class="fas fa-heart"></i> Adopt Cooper</a>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Milo – Cat -->
+            <div class="pet-col pet-cat">
+                <div class="pet-card">
+                    <div class="pet-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=500&q=80" alt="Milo" loading="lazy">
+                        <span class="pet-type-badge">Cat</span>
+                        <label for="fav-6" class="pet-fav-btn"><i class="fas fa-heart"></i></label>
+                    </div>
+                    <div class="pet-card-body">
+                        <h4 class="pet-name">Milo</h4>
+                        <p class="pet-breed">Bengal Cat</p>
+                        <div class="pet-chips">
+                            <span class="pet-chip"><i class="fas fa-birthday-cake"></i>2 yrs</span>
+                            <span class="pet-chip"><i class="fas fa-palette"></i>Orange Striped</span>
+                        </div>
+                        <p class="pet-desc">Energetic, smart, and endlessly playful.</p>
+                        <a href="#adoption-form" class="btn-adopt"><i class="fas fa-heart"></i> Adopt Milo</a>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Shelly – Other -->
+            <div class="pet-col pet-other">
+                <div class="pet-card">
+                    <div class="pet-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=300&q=80" alt="Shelly" loading="lazy">
+                        <span class="pet-type-badge">Small Pet</span>
+                        <label for="fav-7" class="pet-fav-btn"><i class="fas fa-heart"></i></label>
+                    </div>
+                    <div class="pet-card-body">
+                        <h4 class="pet-name">Shelly</h4>
+                        <p class="pet-breed">Russian Tortoise</p>
+                        <div class="pet-chips">
+                            <span class="pet-chip"><i class="fas fa-birthday-cake"></i>1 yr</span>
+                            <span class="pet-chip"><i class="fas fa-palette"></i>Brown</span>
+                        </div>
+                        <p class="pet-desc">Calm, peaceful, and low-maintenance.</p>
+                        <a href="#adoption-form" class="btn-adopt"><i class="fas fa-heart"></i> Adopt Shelly</a>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Oliver – Cat -->
+            <div class="pet-col pet-cat">
+                <div class="pet-card">
+                    <div class="pet-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1533743983669-94fa5c4338ec?w=500&q=80" alt="Oliver" loading="lazy">
+                        <span class="pet-type-badge">Cat</span>
+                        <label for="fav-8" class="pet-fav-btn"><i class="fas fa-heart"></i></label>
+                    </div>
+                    <div class="pet-card-body">
+                        <h4 class="pet-name">Oliver</h4>
+                        <p class="pet-breed">Maine Coon</p>
+                        <div class="pet-chips">
+                            <span class="pet-chip"><i class="fas fa-birthday-cake"></i>3 yrs</span>
+                            <span class="pet-chip"><i class="fas fa-palette"></i>Gray &amp; White</span>
+                        </div>
+                        <p class="pet-desc">Majestic, intelligent, and very affectionate.</p>
+                        <a href="#adoption-form" class="btn-adopt"><i class="fas fa-heart"></i> Adopt Oliver</a>
+                    </div>
+                </div>
+            </div>
+ 
+        </div>
+    </div>
+</section>
+ 
+<!-- ── STATS ── -->
+<div class="container">
+    <div class="stats-section">
+        <div class="stats-inner">
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Pets Adopted</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Happy Families</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Breeds Available</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10 Yrs</div>
+                <div class="stat-label">In Service</div>
+            </div>
+        </div>
+    </div>
+</div>
+ 
+<!-- ── WHY US ── -->
+<section class="why-section" id="why-us">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="section-label">Our Promise</p>
+            <h2 class="section-title">Why Choose Joy Adoption?</h2>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-stethoscope"></i></div>
+                    <div class="feature-title">Health Certified</div>
+                    <p class="feature-desc">Every pet is fully vaccinated, dewormed, and given a clean bill of health before adoption.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                    <div class="feature-title">Perfect Matching</div>
+                    <p class="feature-desc">We carefully match pets with families based on lifestyle, living situation, and personality.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div class="feature-title">Post-Adoption Support</div>
+                    <p class="feature-desc">Our team is available 7 days a week to support new pet owners through the transition.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="feature-title">Ethical Practices</div>
+                    <p class="feature-desc">We are a licensed, non-profit organization with full transparency and ethical standards.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials-section" id="testimonials">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="section-label">Success Stories</p>
+            <h2 class="section-title">Happy Families</h2>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Adopting Max was the best decision we ever made. The team was so helpful and matched us perfectly. Our kids are thrilled!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b131?w=100&q=80" class="testimonial-avatar" alt="Sarah">
+                        <div>
+                            <strong>Sarah M.</strong>
+                            <span>Adopted Max, a Labrador</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Luna immediately felt like family. The entire process was smooth and they even followed up after 2 weeks to check on her!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" class="testimonial-avatar" alt="James">
+                        <div>
+                            <strong>James K.</strong>
+                            <span>Adopted Luna, a Rabbit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Oliver is the most affectionate cat. Joy Adoption was so professional and made the whole experience wonderful. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" class="testimonial-avatar" alt="Priya">
+                        <div>
+                            <strong>Priya R.</strong>
+                            <span>Adopted Oliver, a Maine Coon</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- ── ADOPTION FORM ── -->
+<section class="form-section" id="adoption-form">
+    <div class="container">
+        <div class="form-center">
+            <div class="form-max">
+                <div class="text-center mb-4">
+                    <p class="section-label">Start Your Journey</p>
+                    <h2 class="section-title">Adoption Application</h2>
+                </div>
+                <div class="form-wrapper">
+                    <form action="#" method="get">
+                        <div class="form-row">
+ 
+                            <div class="form-col-half">
+                                <label class="form-label" for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                                <input type="text" class="form-control" id="fullName" name="fullName" placeholder="Jane Doe" required>
+                            </div>
+ 
+                            <div class="form-col-half">
+                                <label class="form-label" for="email"><i class="fas fa-envelope"></i> Email</label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="jane@example.com" required>
+                            </div>
+ 
+                            <div class="form-col-half">
+                                <label class="form-label" for="phone"><i class="fas fa-phone"></i> Phone</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                            </div>
+ 
+                            <div class="form-col-half">
+                                <label class="form-label" for="address"><i class="fas fa-map-marker-alt"></i> City / Address</label>
+                                <input type="text" class="form-control" id="address" name="address" placeholder="Pune, Maharashtra" required>
+                            </div>
+ 
+                            <div class="form-col-half">
+                                <label class="form-label" for="interestedPet"><i class="fas fa-heart"></i> Interested In</label>
+                                <select class="form-select" id="interestedPet" name="interestedPet" required>
+                                    <option value="">-- Select a Pet --</option>
+                                    <option value="max">Max — Labrador Retriever</option>
+                                    <option value="bella">Bella — Persian Cat</option>
+                                    <option value="charlie">Charlie — Pug</option>
+                                    <option value="luna">Luna — Dutch Rabbit</option>
+                                    <option value="cooper">Cooper — Beagle</option>
+                                    <option value="milo">Milo — Bengal Cat</option>
+                                    <option value="shelly">Shelly — Russian Tortoise</option>
+                                    <option value="oliver">Oliver — Maine Coon</option>
+                                </select>
+                            </div>
+ 
+                            <div class="form-col-half">
+                                <label class="form-label" for="livingSituation"><i class="fas fa-home"></i> Living Situation</label>
+                                <select class="form-select" id="livingSituation" name="livingSituation" required>
+                                    <option value="">-- Select --</option>
+                                    <option value="house">House with Yard</option>
+                                    <option value="apartment">Apartment</option>
+                                    <option value="condo">Condo / Flat</option>
+                                    <option value="farm">Farm / Villa</option>
+                                </select>
+                            </div>
+ 
+                            <div class="form-col-full">
+                                <label class="form-label" for="experience"><i class="fas fa-star"></i> Pet Experience</label>
+                                <select class="form-select" id="experience" name="experience" required>
+                                    <option value="">-- Select --</option>
+                                    <option value="first-time">First Time Pet Owner</option>
+                                    <option value="some">Some Experience</option>
+                                    <option value="experienced">Very Experienced</option>
+                                </select>
+                            </div>
+ 
+                            <div class="form-col-full">
+                                <label class="form-label" for="message"><i class="fas fa-comment"></i> Why Do You Want to Adopt?</label>
+                                <textarea class="form-control" id="message" name="message" rows="4" placeholder="Tell us a bit about yourself and your home environment..." required></textarea>
+                            </div>
+ 
+                            <div class="form-col-full">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the <a href="#">adoption terms and conditions</a>
+                                    </label>
+                                </div>
+                            </div>
+ 
+                            <div class="form-col-full mt-2">
+                                <button type="submit" class="btn-submit">
+                                    <i class="fas fa-paper-plane"></i> Submit Application
+                                </button>
+                            </div>
+ 
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- ── CONTACT ── -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="section-label">Get In Touch</p>
+            <h2 class="section-title">We're Here for You</h2>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h5>Visit Us</h5>
+                    <p>123 Pet Lane, Koregaon Park<br>Pune, Maharashtra 411001</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                    <h5>Call Us</h5>
+                    <p>+91 20 1234 5678<br>Mon–Sat, 9am – 6pm</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="contact-card">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <h5>Email Us</h5>
+                    <p>hello@joyadoption.com<br>We reply within 24 hours</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+ 
+<!-- ── FOOTER ── -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+ 
+            <div class="footer-col footer-col-wide">
+                <h5><i class="fas fa-paw me-2" style="color:var(--amber-light);"></i>Joy Adoption Center</h5>
+                <p>A non-profit dedicated to giving every animal a loving home. Founded in Pune, 2015. Fully licensed &amp; transparent.</p>
+                <div class="footer-social">
+                    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+ 
+            <div class="footer-col footer-col-med">
+                <h5>Explore</h5>
+                <ul>
+                    <li><a href="#pets">Browse Pets</a></li>
+                    <li><a href="#why-us">About Us</a></li>
+                    <li><a href="#testimonials">Success Stories</a></li>
+                    <li><a href="#adoption-form">Apply Now</a></li>
+                </ul>
+            </div>
+ 
+            <div class="footer-col footer-col-med">
+                <h5>Support</h5>
+                <ul>
+                    <li><a href="#">Volunteer</a></li>
+                    <li><a href="#">Donate</a></li>
+                    <li><a href="#">Foster a Pet</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+ 
+            <div class="footer-col footer-col-news">
+                <h5>Newsletter</h5>
+                <p style="margin-bottom:1rem;">Get updates on new arrivals and adoption events.</p>
+                <div class="newsletter-row">
+                    <input type="email" class="newsletter-input" placeholder="Your email...">
+                    <button class="newsletter-btn">Subscribe</button>
+                </div>
+            </div>
+ 
+        </div>
+ 
+        <div class="footer-bottom">
+            <p>&copy; 2026 Joy Adoption Center &nbsp;&middot;&nbsp; Made with <i class="fas fa-heart" style="color:var(--terracotta);"></i> for animals &nbsp;&middot;&nbsp; All Rights Reserved</p>
+        </div>
+    </div>
+</footer>
+ 
+</body>
+</html>
